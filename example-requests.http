@@ -1,0 +1,167 @@
+### Example HTTP Requests for Smart Printer API
+### Use with REST Client extension in VS Code or copy to Postman/Insomnia
+
+@baseUrl = http://localhost:3000
+
+###
+### 1. ZPL - Zebra Printer with Custom Margins (FIXES THE MARGIN ISSUE!)
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.100",
+  "barcode": "123456789",
+  "language": "zpl",
+  "marginLeft": 50,
+  "marginTop": 50,
+  "labelWidth": 400,
+  "labelHeight": 200,
+  "barcodeHeight": 100
+}
+
+###
+### 2. ZPL - Default margins (still fixed!)
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.100",
+  "barcode": "ABC123DEF",
+  "language": "zpl"
+}
+
+###
+### 3. EPL - Eltron Programming Language (Legacy Zebra)
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "usb",
+  "printerName": "Zebra EPL",
+  "barcode": "EPL-TEST-001",
+  "language": "epl",
+  "marginLeft": 40,
+  "marginTop": 40,
+  "barcodeHeight": 90
+}
+
+###
+### 4. EPL - Network printer
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.101",
+  "barcode": "LEGACY-12345",
+  "language": "epl"
+}
+
+###
+### 5. CPCL - Intermec/Honeywell Mobile Printers
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.102",
+  "barcode": "MOBILE-PRINT",
+  "language": "cpcl",
+  "marginLeft": 30,
+  "marginTop": 30,
+  "barcodeHeight": 80
+}
+
+###
+### 6. ESC/POS - Thermal Receipt Printers (Epson, Star, etc.)
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "usb",
+  "printerName": "EPSON TM-T20",
+  "barcode": "ORDER-54321",
+  "language": "escpos",
+  "marginLeft": 3,
+  "barcodeHeight": 100
+}
+
+###
+### 7. ESC/POS - Network thermal printer
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.103",
+  "barcode": "RECEIPT-999",
+  "language": "escpos"
+}
+
+###
+### 8. Large barcode with big margins
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.100",
+  "barcode": "LARGE-CODE",
+  "language": "zpl",
+  "marginLeft": 100,
+  "marginTop": 80,
+  "labelWidth": 600,
+  "labelHeight": 300,
+  "barcodeHeight": 150
+}
+
+###
+### ERROR TESTS
+###
+
+###
+### Missing barcode (should return 400)
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.100",
+  "language": "zpl"
+}
+
+###
+### Missing IP for network type (should return 400)
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "barcode": "TEST123",
+  "language": "zpl"
+}
+
+###
+### Unsupported language (should return 400)
+###
+POST {{baseUrl}}/print
+Content-Type: application/json
+
+{
+  "type": "network",
+  "ip": "192.168.1.100",
+  "barcode": "TEST456",
+  "language": "invalid"
+}
